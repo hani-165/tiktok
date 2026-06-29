@@ -1,0 +1,806 @@
+/* ── Reset ───────────────────────────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+html {
+    height: 100%;
+}
+
+/* ── Variables ──────────────────────────────────────────────────────────── */
+:root {
+    --bg: #f2f4f7;
+    --white: #ffffff;
+    --border: #e3e8ef;
+    --text: #1a2236;
+    --muted: #6b7a99;
+    --subtle: #9aa5be;
+
+    --tk: #ff0050;
+    --tk-dark: #cc0040;
+    --tk-bg: #fff0f3;
+
+    --wa: #25d366;
+    --wa-dark: #128c7e;
+    --wa-deeper: #064e3b;
+    --wa-bg: #f0fdf4;
+
+    --blue: #3b82f6;
+    --indigo: #6366f1;
+
+    --shadow-sm: 0 1px 4px rgba(0, 0, 0, 0.07), 0 4px 16px rgba(0, 0, 0, 0.06);
+    --shadow: 0 2px 8px rgba(0, 0, 0, 0.06), 0 12px 32px rgba(0, 0, 0, 0.08);
+    --shadow-lg: 0 4px 12px rgba(0, 0, 0, 0.06), 0 24px 48px rgba(0, 0, 0, 0.1);
+
+    --r-sm: 10px;
+    --r: 15px;
+    --r-lg: 20px;
+    --r-xl: 26px;
+}
+
+/* ── Base ────────────────────────────────────────────────────────────────── */
+body {
+    font-family:
+        "Inter",
+        system-ui,
+        -apple-system,
+        "Segoe UI",
+        sans-serif;
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: var(--text);
+    background: var(--bg);
+    min-height: 100vh;
+}
+
+/* ── Header ─────────────────────────────────────────────────────────────── */
+.header {
+    background: linear-gradient(
+        135deg,
+        var(--wa-deeper) 0%,
+        var(--wa-dark) 60%,
+        #1da462 100%
+    );
+    border-bottom: 2px solid rgba(255, 255, 255, 0.08);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 20px rgba(6, 78, 59, 0.35);
+}
+
+.header-inner {
+    max-width: 1380px;
+    margin: 0 auto;
+    padding: 13px 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+/* Logo */
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo-icon {
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+}
+
+.logo-name {
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: #fff;
+    letter-spacing: -0.02em;
+}
+
+/* Flow bar */
+.flow-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+}
+
+.chip-tk {
+    background: rgba(255, 0, 80, 0.22);
+    border: 1px solid rgba(255, 0, 80, 0.45);
+    color: #ffb3c6;
+}
+
+.chip-wa {
+    background: rgba(37, 211, 102, 0.18);
+    border: 1px solid rgba(37, 211, 102, 0.45);
+    color: #bbf7d0;
+}
+
+.flow-arrow {
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 1.1rem;
+    font-weight: 300;
+}
+
+/* Tags */
+.header-right {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.tag {
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.tag-green {
+    background: rgba(37, 211, 102, 0.2);
+    border-color: rgba(37, 211, 102, 0.35);
+    color: #bbf7d0;
+}
+
+/* ── Workspace ──────────────────────────────────────────────────────────── */
+.workspace {
+    max-width: 1380px;
+    margin: 0 auto;
+    padding: 20px 22px 36px;
+    display: grid;
+    grid-template-columns: 272px 1fr 252px;
+    gap: 16px;
+    align-items: start;
+}
+
+/* ── Card ────────────────────────────────────────────────────────────────── */
+.card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--r-xl);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+}
+
+/* ── Card head ──────────────────────────────────────────────────────────── */
+.card-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 13px 16px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+}
+
+.head-tk {
+    background: linear-gradient(135deg, #1a1a2e 0%, #2d0a1e 100%);
+    color: #ff6b8a;
+    border-bottom: 1px solid rgba(255, 0, 80, 0.25);
+}
+
+.head-wa {
+    background: linear-gradient(
+        135deg,
+        var(--wa-deeper) 0%,
+        var(--wa-dark) 100%
+    );
+    color: #a7f3d0;
+    border-bottom: 1px solid rgba(37, 211, 102, 0.22);
+}
+
+/* ── Card body ──────────────────────────────────────────────────────────── */
+.card-body {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+/* ── Divider ─────────────────────────────────────────────────────────────── */
+.divider {
+    height: 1px;
+    background: var(--border);
+    margin: 2px 0;
+}
+
+/* ── Group label ─────────────────────────────────────────────────────────── */
+.group-label {
+    font-size: 0.69rem;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+/* ── Dropzone ────────────────────────────────────────────────────────────── */
+.dropzone {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 22px 14px;
+    border-radius: var(--r);
+    border: 2px dashed #f3a0b0;
+    background: var(--tk-bg);
+    cursor: pointer;
+    text-align: center;
+    transition:
+        border-color 0.2s,
+        background 0.2s,
+        transform 0.15s;
+}
+
+.dropzone:hover,
+.dropzone.dragover {
+    border-color: var(--tk);
+    background: #ffe4ec;
+    transform: translateY(-1px);
+}
+
+.dz-circle {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: rgba(255, 0, 80, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--tk);
+    margin-bottom: 2px;
+}
+
+.dropzone strong {
+    font-size: 0.88rem;
+    color: var(--text);
+}
+
+.dz-hint {
+    font-size: 0.76rem;
+    color: var(--muted);
+    line-height: 1.5;
+}
+
+kbd {
+    display: inline-block;
+    padding: 1px 5px;
+    border-radius: 5px;
+    background: #fee2e2;
+    border: 1px solid #fca5a5;
+    font-family: inherit;
+    font-size: 0.72rem;
+    color: var(--tk-dark);
+}
+
+/* ── Sliders ─────────────────────────────────────────────────────────────── */
+.sliders {
+    display: grid;
+    gap: 10px;
+}
+
+.sr label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin-bottom: 4px;
+}
+
+.sr label b {
+    color: var(--text);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+.sr input[type="range"] {
+    width: 100%;
+    accent-color: var(--tk);
+    cursor: pointer;
+}
+
+/* ── Flip ────────────────────────────────────────────────────────────────── */
+.flip-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+/* ── Color row ──────────────────────────────────────────────────────────── */
+.color-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.79rem;
+    color: var(--muted);
+}
+
+.color-row input[type="color"] {
+    width: 38px;
+    height: 28px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    padding: 2px;
+    cursor: pointer;
+    background: transparent;
+}
+
+/* ── Swatches ────────────────────────────────────────────────────────────── */
+.swatches {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.sw {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    border: 2px solid transparent;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition:
+        transform 0.15s,
+        border-color 0.15s,
+        box-shadow 0.15s;
+    appearance: none;
+}
+
+.sw:hover {
+    transform: scale(1.12);
+}
+
+.sw.active {
+    border-color: var(--wa-dark);
+    box-shadow: 0 0 0 3px rgba(18, 140, 126, 0.25);
+}
+
+.sw-transparent {
+    background-image:
+        linear-gradient(45deg, #ccc 25%, transparent 25%),
+        linear-gradient(-45deg, #ccc 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #ccc 75%),
+        linear-gradient(-45deg, transparent 75%, #ccc 75%);
+    background-color: #fff;
+    background-size: 10px 10px;
+    background-position:
+        0 0,
+        0 5px,
+        5px -5px,
+        -5px 0;
+}
+
+.sw-pick {
+    padding: 1px;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+/* ── Buttons ─────────────────────────────────────────────────────────────── */
+.btn {
+    appearance: none;
+    border: none;
+    border-radius: var(--r-sm);
+    font-family: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition:
+        transform 0.15s,
+        box-shadow 0.15s,
+        background 0.15s;
+    white-space: nowrap;
+}
+
+.btn:hover {
+    transform: translateY(-1px);
+}
+.btn:active {
+    transform: translateY(0) scale(0.98);
+}
+
+/* TikTok button */
+.btn-tk {
+    background: linear-gradient(135deg, var(--tk), var(--tk-dark));
+    color: #fff;
+    font-size: 0.82rem;
+    padding: 9px 14px;
+    box-shadow: 0 4px 14px rgba(255, 0, 80, 0.3);
+    margin-top: 4px;
+}
+.btn-tk:hover {
+    box-shadow: 0 6px 20px rgba(255, 0, 80, 0.45);
+}
+
+/* Flip buttons */
+.btn-flip {
+    background: #f1f5f9;
+    color: var(--muted);
+    border: 1px solid var(--border);
+    font-size: 0.78rem;
+    padding: 8px 10px;
+}
+.btn-flip.flipped {
+    background: #fff0f3;
+    color: var(--tk);
+    border-color: #fca5a5;
+}
+
+/* Ghost / reset */
+.btn-ghost {
+    background: transparent;
+    color: var(--muted);
+    border: 1px solid var(--border);
+    font-size: 0.78rem;
+    padding: 7px 12px;
+    width: 100%;
+}
+.btn-ghost:hover {
+    background: #f8fafc;
+    color: var(--text);
+}
+
+.btn-sm {
+    font-size: 0.75rem;
+    padding: 6px 10px;
+}
+
+/* Export buttons */
+.btn-export {
+    background: #f1f5f9;
+    color: var(--text);
+    border: 1px solid var(--border);
+    font-size: 0.8rem;
+    padding: 8px 14px;
+}
+.btn-export:hover {
+    background: #e2e8f0;
+}
+
+/* Pack button */
+.btn-pack {
+    background: linear-gradient(135deg, #6366f1, #4f46e5);
+    color: #fff;
+    font-size: 0.8rem;
+    padding: 8px 14px;
+    box-shadow: 0 3px 10px rgba(99, 102, 241, 0.3);
+}
+.btn-pack:hover {
+    box-shadow: 0 5px 16px rgba(99, 102, 241, 0.45);
+}
+
+/* WhatsApp send button */
+.btn-wa-main {
+    background: linear-gradient(135deg, var(--wa-dark), var(--wa));
+    color: #fff;
+    font-size: 0.95rem;
+    padding: 13px 18px;
+    border-radius: var(--r);
+    box-shadow: 0 6px 20px rgba(37, 211, 102, 0.38);
+    width: 100%;
+}
+.btn-wa-main:hover {
+    box-shadow: 0 8px 28px rgba(37, 211, 102, 0.55);
+}
+
+/* WhatsApp ZIP */
+.btn-wa-zip {
+    background: var(--wa-bg);
+    color: var(--wa-dark);
+    border: 1px solid #bbf7d0;
+    font-size: 0.82rem;
+    padding: 9px 14px;
+    width: 100%;
+}
+.btn-wa-zip:hover {
+    background: #dcfce7;
+}
+
+/* Danger */
+.btn-danger {
+    background: #fef2f2;
+    color: #ef4444;
+    border: 1px solid #fecaca;
+    font-size: 0.78rem;
+    padding: 7px 12px;
+}
+.btn-danger:hover {
+    background: #fee2e2;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* ── Preview ─────────────────────────────────────────────────────────────── */
+.preview-col {
+    display: grid;
+    gap: 12px;
+}
+
+.preview-card {
+    overflow: hidden;
+}
+
+.preview-topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 16px 0;
+}
+
+.preview-title {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+.preview-info {
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: var(--wa-dark);
+    font-variant-numeric: tabular-nums;
+}
+
+.stage {
+    margin: 14px;
+    border-radius: var(--r);
+    overflow: hidden;
+    border: 1px solid var(--border);
+    aspect-ratio: 1 / 1;
+    background-color: #f8fafc;
+    background-image:
+        linear-gradient(45deg, #e5e7eb 25%, transparent 25%),
+        linear-gradient(-45deg, #e5e7eb 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #e5e7eb 75%),
+        linear-gradient(-45deg, transparent 75%, #e5e7eb 75%);
+    background-size: 22px 22px;
+    background-position:
+        0 0,
+        0 11px,
+        11px -11px,
+        -11px 0;
+}
+
+#outputCanvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.export-row {
+    display: flex;
+    gap: 8px;
+    padding: 0 16px 14px;
+    flex-wrap: wrap;
+}
+
+/* ── Status card ─────────────────────────────────────────────────────────── */
+.status-card {
+    padding: 11px 16px;
+    border-radius: var(--r-sm);
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 0.8rem;
+    transition:
+        background 0.3s,
+        border-color 0.3s,
+        color 0.3s;
+}
+
+.status-card.success {
+    background: var(--wa-bg);
+    border-color: #bbf7d0;
+    color: #065f46;
+}
+
+.status-card.warning {
+    background: #fffbeb;
+    border-color: #fde68a;
+    color: #92400e;
+}
+
+.status-card.error {
+    background: #fef2f2;
+    border-color: #fecaca;
+    color: #991b1b;
+}
+
+/* ── WhatsApp how-to ─────────────────────────────────────────────────────── */
+.wa-how {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.wa-how-item {
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+    padding: 10px 12px;
+    border-radius: var(--r-sm);
+    background: var(--wa-bg);
+    border: 1px solid #bbf7d0;
+    font-size: 0.78rem;
+    color: #065f46;
+    line-height: 1.5;
+}
+
+.how-icon {
+    font-size: 1.1rem;
+    flex-shrink: 0;
+}
+
+/* ── Pack ────────────────────────────────────────────────────────────────── */
+.pack-topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.pack-badge {
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: var(--wa-dark);
+    background: var(--wa-bg);
+    border: 1px solid #bbf7d0;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-variant-numeric: tabular-nums;
+}
+
+.pack-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    min-height: 90px;
+}
+
+.pack-empty {
+    grid-column: 1 / -1;
+    font-size: 0.76rem;
+    color: var(--subtle);
+    text-align: center;
+    padding: 18px 8px;
+    border: 1.5px dashed var(--border);
+    border-radius: var(--r-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.pack-item {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    cursor: pointer;
+    background-color: #f8fafc;
+    background-image:
+        linear-gradient(45deg, #e5e7eb 25%, transparent 25%),
+        linear-gradient(-45deg, #e5e7eb 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #e5e7eb 75%),
+        linear-gradient(-45deg, transparent 75%, #e5e7eb 75%);
+    background-size: 12px 12px;
+    background-position:
+        0 0,
+        0 6px,
+        6px -6px,
+        -6px 0;
+    transition:
+        transform 0.15s,
+        border-color 0.15s;
+}
+
+.pack-item:hover {
+    transform: scale(1.05);
+    border-color: #fca5a5;
+}
+
+.pack-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+.pack-remove {
+    position: absolute;
+    inset: 0;
+    background: rgba(239, 68, 68, 0.58);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 1rem;
+    opacity: 0;
+    transition: opacity 0.18s;
+}
+
+.pack-item:hover .pack-remove {
+    opacity: 1;
+}
+
+/* Pack add animation */
+@keyframes pop-in {
+    0% {
+        transform: scale(0.7);
+        opacity: 0;
+    }
+    60% {
+        transform: scale(1.08);
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.pack-item.new {
+    animation: pop-in 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* ── Responsive ──────────────────────────────────────────────────────────── */
+@media (max-width: 1100px) {
+    .workspace {
+        grid-template-columns: 256px 1fr;
+    }
+    .wa-card {
+        grid-column: 1 / -1;
+    }
+    .pack-grid {
+        grid-template-columns: repeat(8, 1fr);
+    }
+    .wa-how {
+        flex-direction: row;
+    }
+}
+
+@media (max-width: 720px) {
+    .workspace {
+        grid-template-columns: 1fr;
+        padding: 12px 14px 28px;
+    }
+    .flow-bar,
+    .header-right {
+        display: none;
+    }
+    .export-row {
+        flex-direction: column;
+    }
+    .export-row .btn {
+        width: 100%;
+    }
+    .pack-grid {
+        grid-template-columns: repeat(5, 1fr);
+    }
+    .wa-how {
+        flex-direction: column;
+    }
+}
